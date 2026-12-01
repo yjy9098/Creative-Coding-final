@@ -235,3 +235,42 @@ button:disabled {
     font-size: 13px;
   }
 }
+.avatar-choices {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin: 15px 0 25px;
+}
+
+.avatar-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  padding: 8px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: #f1ede5;
+}
+
+.avatar-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.avatar-button:hover {
+  border-color: #ec654e;
+}
+
+.avatar-button.selected {
+  border-color: #182329;
+  background: #f7d6bf;
+}
+
+.player-avatar {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
