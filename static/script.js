@@ -179,6 +179,16 @@ async function startRace() {
     return;
   }
 
+  // Get the punishment entered by the players
+  const punishment =
+    punishmentInput.value.trim();
+
+  // Do not start without a punishment
+  if (!punishment) {
+    alert("Please enter a punishment for the loser.");
+    return;
+  }
+
   racing = true;
 
   let response;
