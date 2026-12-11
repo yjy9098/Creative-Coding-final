@@ -1,27 +1,19 @@
-
 // Store all avatar filenames
 const avatarChoices = [];
 
-// Generate emoji_1.png through emoji_23.png
 for (let i = 1; i <= 23; i++) {
   avatarChoices.push(`emoji_${i}.png`);
 }
 
 
-// Game state variables
-
-// Store all players who have been added
+// Store all players
 const players = [];
 
-// Select the first avatar by default
 let selectedAvatar = "emoji_1.png";
-
-// Check whether the race is currently running
 let racing = false;
 
 
 // Get HTML elements
-
 const nameInput = document.querySelector("#nameInput");
 const avatarBox = document.querySelector("#avatarChoices");
 const playersBox = document.querySelector("#players");
@@ -30,24 +22,19 @@ const addButton = document.querySelector("#addButton");
 
 
 // Display all avatars
-
 function renderAvatarChoices() {
-  // Clear the avatar area
   avatarBox.innerHTML = "";
 
-  // Loop through every avatar
   avatarChoices.forEach((avatar, index) => {
     const button = document.createElement("button");
 
     button.type = "button";
     button.className = "avatar-button";
 
-    // Highlight the selected avatar
     if (avatar === selectedAvatar) {
       button.classList.add("selected");
     }
 
-    // Add the image to the button
     button.innerHTML = `
       <img
         src="/static/avatars/${avatar}"
@@ -55,7 +42,6 @@ function renderAvatarChoices() {
       >
     `;
 
-    // Select an avatar when the button is clicked
     button.onclick = () => {
       selectedAvatar = avatar;
 
@@ -74,11 +60,9 @@ function renderAvatarChoices() {
 
 
 // Display added players
-
 function renderPlayers() {
   playersBox.innerHTML = "";
 
-  // Display every player
   players.forEach((player, index) => {
     const row = document.createElement("div");
 
@@ -101,7 +85,6 @@ function renderPlayers() {
       </button>
     `;
 
-    // Remove a player
     row.querySelector(".remove").onclick = () => {
       players.splice(index, 1);
       renderPlayers();
@@ -110,27 +93,21 @@ function renderPlayers() {
     playersBox.appendChild(row);
   });
 
-  // Update the player count
   document.querySelector("#count").textContent =
     `${players.length} player${players.length === 1 ? "" : "s"}`;
 
-  // At least two players are required
   startButton.disabled = players.length < 2;
 }
 
 
 // Add a player
-
 function addPlayer() {
-  // Get the name and remove extra spaces
   const name = nameInput.value.trim();
 
-  // Do nothing if the input is empty
   if (!name) {
     return;
   }
 
-  // Check for duplicate names
   const alreadyExists = players.some(
     (player) =>
       player.name.toLowerCase() === name.toLowerCase()
@@ -141,29 +118,23 @@ function addPlayer() {
     return;
   }
 
-  // Add the player
   players.push({
     name: name,
     image: `/static/avatars/${selectedAvatar}`
   });
 
-  // Clear the input field
   nameInput.value = "";
 
-  // Refresh the player list
   renderPlayers();
 }
 
 
-// Create the race tracks
-
+// Create race tracks
 function makeTracks() {
   const tracksBox = document.querySelector("#tracks");
 
-  // Clear previous tracks
   tracksBox.innerHTML = "";
 
-  // Create one track for every player
   return players.map((player) => {
     const lane = document.createElement("div");
 
@@ -185,11 +156,16 @@ function makeTracks() {
 
     tracksBox.appendChild(lane);
 
-    // Return the information needed for the race
     return {
       name: player.name,
       image: player.image,
+
+      // The current distance of the car
       distance: 0,
+
+      // Every car starts with a different speed
+      speed: Math.floor(Math.random() * 8) + 5,
+
       track: lane.querySelector(".track"),
       car: lane.querySelector(".car")
     };
@@ -198,123 +174,124 @@ function makeTracks() {
 
 
 // Start the race
-
 async function startRace() {
-  // Prevent the race from starting twice
   if (racing) {
     return;
   }
 
   racing = true;
 
-  // Send player names to the Flask backend
-  const response = await fetch("/api/race", {
-    method: "POST",
+  let response;
 
-    headers: {
-      "Content-Type": "application/json"
-    },
+  try {
+    response = await fetch("/api/race", {
+      method: "POST",
 
-    body: JSON.stringify({
-      players: players.map((player) => player.name)
-    })
-  });
+      headers: {
+        "Content-Type": "application/json"
+      },
 
-  // Receive the backend response
-  const backendResult = await response.json();
-
-  // Handle errors
-  if (!response.ok) {
-    alert(backendResult.error);
+      body: JSON.stringify({
+        players: players.map((player) => player.name)
+      })
+    });
+  } catch (error) {
+    alert("Could not connect to the server.");
     racing = false;
     return;
   }
 
-  // Hide the setup area
+  const backendResult = await response.json();
+
+  if (!response.ok) {
+    alert(backendResult.error || "Something went wrong.");
+    racing = false;
+    return;
+  }
+
   document
     .querySelector("#setupCard")
     .classList.add("hidden");
 
-  // Hide previous results
   document
     .querySelector("#resultCard")
     .classList.add("hidden");
 
-  // Show the race area
   document
     .querySelector("#raceCard")
     .classList.remove("hidden");
 
-  // Create the tracks
   const racers = makeTracks();
-
-  // Store racers that have reached the finish line
   const finished = [];
 
-  // Move the cars every 150 milliseconds
+  // Run the race every 150 milliseconds
   const timer = setInterval(() => {
     racers.forEach((racer) => {
-      // Do not move cars that already finished
       if (finished.includes(racer)) {
         return;
       }
 
-      // Generate a normal speed between 1 and 12
-      let speedChange =
-        Math.floor(Math.random() * 12) + 1;
 
-      // Generate a random number for special events
-      const luckyNumber =
+      // Gradually change the current speed
+      const acceleration =
+        Math.floor(Math.random() * 9) - 4;
+
+      racer.speed += acceleration;
+
+
+      // Generate a random event number
+      const eventNumber =
         Math.floor(Math.random() * 100) + 1;
 
-      // Sudden boost
-      if (luckyNumber <= 12) {
-        speedChange =
-          Math.floor(Math.random() * 16) + 20;
+
+      // Sudden acceleration
+      if (eventNumber <= 10) {
+        racer.speed +=
+          Math.floor(Math.random() * 18) + 12;
       }
 
+
       // Sudden slowdown
-      else if (luckyNumber >= 88) {
-        speedChange =
+      else if (eventNumber >= 85) {
+        racer.speed =
           Math.floor(Math.random() * 3) + 1;
       }
 
-      // A leading car may suddenly slow down
+
+      // Leading cars have a higher chance of slowing down
       if (racer.distance >= 60) {
-        const slowDownNumber =
+        const leadingCarEvent =
           Math.floor(Math.random() * 100) + 1;
 
-        if (slowDownNumber <= 25) {
-          speedChange =
-            Math.floor(Math.random() * 2) + 1;
+        if (leadingCarEvent <= 35) {
+          racer.speed =
+            Math.floor(Math.random() * 4) + 1;
         }
       }
 
-      // Move the car
-      racer.distance += speedChange;
 
-      /*
-        Calculate the exact finish position.
+      // Keep the speed between 1 and 35
+      racer.speed =
+        Math.max(1, Math.min(racer.speed, 35));
 
-        track.clientWidth:
-        The total width of the track.
 
-        racer.car.offsetWidth:
-        The actual width of the car image.
+      // Add the current speed to the distance
+      racer.distance += racer.speed;
 
-        8:
-        The width of the yellow finish line.
-      */
+
+      // Calculate the exact finish position
       const finishPosition =
         racer.track.clientWidth -
         racer.car.offsetWidth -
         8;
 
-      // Move the car toward the finish line
+
+      // Move the car
       racer.car.style.left =
         `${Math.min(racer.distance, finishPosition)}px`;
 
-      // Check whether the car has reached the finish line
+
+      // Check whether the car reaches the finish line
       if (racer.distance >= finishPosition) {
         racer.distance = finishPosition;
         racer.car.style.left = `${finishPosition}px`;
@@ -322,20 +299,24 @@ async function startRace() {
       }
     });
 
-    // Check whether every car has finished
+
+    // Wait until every car has finished
     if (finished.length === racers.length) {
       clearInterval(timer);
+
 
       // Use the actual visual finishing order
       const visualRanking = finished.map(
         (racer) => racer.name
       );
 
+
       // The last car to finish pays the bill
       const visualLoser =
         visualRanking[visualRanking.length - 1];
 
-      // Create scores based on finishing order
+
+      // Give higher scores to earlier finishers
       const visualScores = {};
 
       visualRanking.forEach((name, index) => {
@@ -343,11 +324,13 @@ async function startRace() {
           visualRanking.length - index;
       });
 
+
       const visualResult = {
         loser: visualLoser,
         ranking: visualRanking,
         scores: visualScores
       };
+
 
       showResult(visualResult);
     }
@@ -356,13 +339,11 @@ async function startRace() {
 
 
 // Display the final result
-
 function showResult(result) {
-  // Display the person who pays
   document.querySelector("#resultTitle").textContent =
     `${result.loser} pays the bill.`;
 
-  // Display the ranking
+
   document.querySelector("#ranking").innerHTML =
     result.ranking
       .map((name, index) => {
@@ -375,39 +356,35 @@ function showResult(result) {
       })
       .join("");
 
-  // Show the result card
+
   document
     .querySelector("#resultCard")
     .classList.remove("hidden");
 
-  // Scroll to the result
+
   document
     .querySelector("#resultCard")
     .scrollIntoView({
       behavior: "smooth"
     });
 
-  // Mark the race as finished
+
   racing = false;
 }
 
 
 // Reset the game
-
 function resetGame() {
   racing = false;
 
-  // Show the setup area
   document
     .querySelector("#setupCard")
     .classList.remove("hidden");
 
-  // Hide the race area
   document
     .querySelector("#raceCard")
     .classList.add("hidden");
 
-  // Hide the result area
   document
     .querySelector("#resultCard")
     .classList.add("hidden");
@@ -415,32 +392,25 @@ function resetGame() {
 
 
 // Button events
-
-// Add a player
 addButton.onclick = addPlayer;
 
-// Press Enter to add a player
 nameInput.onkeydown = (event) => {
   if (event.key === "Enter") {
     addPlayer();
   }
 };
 
-// Start the race
 startButton.onclick = startRace;
 
-// Start a new race
 document
   .querySelector("#resetButton")
   .onclick = resetGame;
 
-// Play again
 document
   .querySelector("#againButton")
   .onclick = resetGame;
 
 
 // Initialize the page
-
 renderAvatarChoices();
 renderPlayers();
