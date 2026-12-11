@@ -203,10 +203,6 @@ button:disabled {
 }
 
 
-/* ===============================
-   Bottom action area
-================================ */
-
 .actions,
 .race-top {
   display: flex;
@@ -281,7 +277,6 @@ button:disabled {
   object-fit: contain;
   transition: left 0.12s linear;
 }
-
 
 .result {
   border-color: var(--gold);
