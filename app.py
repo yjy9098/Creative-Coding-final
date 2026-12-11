@@ -1,3 +1,5 @@
+#This code creates a Flask web server, displays the game page, receives the list of players, and calls `run_game()` to generate the race result.
+
 from flask import Flask, jsonify, render_template, request
 
 from project import run_game
