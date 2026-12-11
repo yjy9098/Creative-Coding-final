@@ -333,13 +333,29 @@ async function startRace() {
 
     // Check whether every racer has finished
     if (finished.length === racers.length) {
+  clearInterval(timer);
 
-      // Stop the timer
-      clearInterval(timer);
+  // Create the ranking based on the actual visual race order
+  const visualRanking = finished.map((racer) => racer.name);
 
-      // Display the final result
-      showResult(result);
-    }
+  // The last car to reach the finish line pays the bill
+  const visualLoser = visualRanking[visualRanking.length - 1];
+
+  // Create scores based on the visual finishing order
+  const visualScores = {};
+
+  visualRanking.forEach((name, index) => {
+    visualScores[name] = visualRanking.length - index;
+  });
+
+  const visualResult = {
+    loser: visualLoser,
+    ranking: visualRanking,
+    scores: visualScores
+  };
+
+  showResult(visualResult);
+}
 
   }, 150);
 }
