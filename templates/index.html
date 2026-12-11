@@ -1,66 +1,128 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Who Pays the Bill?</title>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <title>Random Punishment Race</title>
+
+  <link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}"
+  >
 </head>
 
+
 <body>
+
   <main class="page">
 
-   
-
     <h1>
-      Who Pays<br>
-      <span>the Bill?</span>
+      Random<br>
+      <span>Punishment Race</span>
     </h1>
 
-   
 
+    <!-- Player setup section -->
     <section class="card" id="setupCard">
 
       <h2>Add players</h2>
 
+
+      <!-- Player name input -->
       <div class="add-row">
+
         <input
           id="nameInput"
           maxlength="18"
           placeholder="Player name"
         >
 
-        <button id="addButton" type="button">
+        <button
+          id="addButton"
+          type="button"
+        >
           Add player
         </button>
+
       </div>
 
-      <h3>Choose an avatar</h3>
 
-      <div id="avatarChoices" class="avatar-choices"></div>
+      <!-- Punishment input -->
+      <div class="punishment-area">
+
+        <h3>
+          Punishment for the loser
+        </h3>
+
+        <input
+          id="punishmentInput"
+          type="text"
+          maxlength="80"
+          placeholder="Example: sing a song"
+        >
+
+      </div>
+
+
+      <!-- Avatar section -->
+      <h3>
+        Choose an avatar
+      </h3>
+
+      <div
+        id="avatarChoices"
+        class="avatar-choices"
+      ></div>
 
       <p class="hint">
         Choose one emoji avatar for each player.
       </p>
 
-      <div id="players" class="players"></div>
 
+      <!-- Added players -->
+      <div
+        id="players"
+        class="players"
+      ></div>
+
+
+      <!-- Player count and start button -->
       <div class="actions">
-        <span id="count">0 players</span>
 
-        <button id="startButton" type="button" disabled>
+        <span id="count">
+          0 players
+        </span>
+
+        <button
+          id="startButton"
+          type="button"
+          disabled
+        >
           Start race
         </button>
+
       </div>
 
     </section>
 
-    <section class="card hidden" id="raceCard">
+
+    <!-- Race section -->
+    <section
+      class="card hidden"
+      id="raceCard"
+    >
 
       <div class="race-top">
-    
+
+        <h2>
+          The race is running!
+        </h2>
 
         <button
           class="light"
@@ -69,22 +131,40 @@
         >
           New race
         </button>
+
       </div>
 
-      <div id="tracks" class="tracks"></div>
+
+      <!-- Race tracks are created by JavaScript -->
+      <div
+        id="tracks"
+        class="tracks"
+      ></div>
 
     </section>
 
-    <section class="card result hidden" id="resultCard">
 
+    <!-- Final result section -->
+    <section
+      class="card result hidden"
+      id="resultCard"
+    >
 
       <h2 id="resultTitle"></h2>
 
       <p class="muted">
-     
-      <div id="ranking" class="ranking"></div>
+        The last player to reach the finish line receives the punishment.
+      </p>
 
-      <button id="againButton" type="button">
+      <div
+        id="ranking"
+        class="ranking"
+      ></div>
+
+      <button
+        id="againButton"
+        type="button"
+      >
         Play again
       </button>
 
@@ -92,7 +172,11 @@
 
   </main>
 
-  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+  <script
+    src="{{ url_for('static', filename='script.js') }}"
+  ></script>
 
 </body>
+
 </html>
