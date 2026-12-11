@@ -1,3 +1,5 @@
+#This code cleans the player names, checks that at least two players have joined, starts the race, generates the rankings and scores, and identifies the player who finishes last.
+
 from PlayerFunctions import clean_names
 from RaceFunctions import get_loser, get_ranking, start_race
 
