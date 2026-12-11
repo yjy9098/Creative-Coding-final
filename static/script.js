@@ -15,6 +15,7 @@ let racing = false;
 
 // Get HTML elements
 const nameInput = document.querySelector("#nameInput");
+const punishmentInput = document.querySelector("#punishmentInput");
 const avatarBox = document.querySelector("#avatarChoices");
 const playersBox = document.querySelector("#players");
 const startButton = document.querySelector("#startButton");
@@ -179,13 +180,18 @@ async function startRace() {
     return;
   }
 
-  // Get the punishment entered by the players
-  const punishment =
-    punishmentInput.value.trim();
+  // Get the punishment
+  const punishment = punishmentInput.value.trim();
 
   // Do not start without a punishment
   if (!punishment) {
     alert("Please enter a punishment for the loser.");
+    return;
+  }
+
+  // Require at least two players
+  if (players.length < 2) {
+    alert("Please add at least two players.");
     return;
   }
 
@@ -241,18 +247,15 @@ async function startRace() {
         return;
       }
 
-
       // Gradually change the current speed
       const acceleration =
         Math.floor(Math.random() * 9) - 4;
 
       racer.speed += acceleration;
 
-
       // Generate a random event number
       const eventNumber =
         Math.floor(Math.random() * 100) + 1;
-
 
       // Sudden acceleration
       if (eventNumber <= 10) {
@@ -260,13 +263,11 @@ async function startRace() {
           Math.floor(Math.random() * 18) + 12;
       }
 
-
       // Sudden slowdown
       else if (eventNumber >= 85) {
         racer.speed =
           Math.floor(Math.random() * 3) + 1;
       }
-
 
       // Leading cars have a higher chance of slowing down
       if (racer.distance >= 60) {
@@ -279,15 +280,12 @@ async function startRace() {
         }
       }
 
-
       // Keep the speed between 1 and 35
       racer.speed =
         Math.max(1, Math.min(racer.speed, 35));
 
-
       // Add the current speed to the distance
       racer.distance += racer.speed;
-
 
       // Calculate the exact finish position
       const finishPosition =
@@ -295,13 +293,11 @@ async function startRace() {
         racer.car.offsetWidth -
         8;
 
-
       // Move the car
       racer.car.style.left =
         `${Math.min(racer.distance, finishPosition)}px`;
 
-
-      // Check whether the car reaches the finish line
+      // Check whether the racer reaches the finish line
       if (racer.distance >= finishPosition) {
         racer.distance = finishPosition;
         racer.car.style.left = `${finishPosition}px`;
@@ -309,39 +305,24 @@ async function startRace() {
       }
     });
 
-
     // Wait until every car has finished
     if (finished.length === racers.length) {
       clearInterval(timer);
 
-
-      // Use the actual visual finishing order
+      // Keep the real visual finishing order
       const visualRanking = finished.map(
         (racer) => racer.name
       );
 
-
-      // The last car to finish pays the bill
+      // The last car to finish receives the punishment
       const visualLoser =
         visualRanking[visualRanking.length - 1];
-
-
-      // Give higher scores to earlier finishers
-      const visualScores = {};
-
-      visualRanking.forEach((name, index) => {
-        visualScores[name] =
-          visualRanking.length - index;
-      });
-
 
       const visualResult = {
         loser: visualLoser,
         ranking: visualRanking,
-        scores: visualScores,
         punishment: punishment
       };
-
 
       showResult(visualResult);
     }
@@ -354,31 +335,28 @@ function showResult(result) {
   document.querySelector("#resultTitle").textContent =
     `${result.loser} has to ${result.punishment}.`;
 
-
+  // Display names only in finishing order
+  // No numbers and no scores
   document.querySelector("#ranking").innerHTML =
     result.ranking
-      .map((name, index) => {
+      .map((name) => {
         return `
           <div class="rank">
-            <span>${index + 1}. ${name}</span>
-            <strong>${result.scores[name]}</strong>
+            <span>${name}</span>
           </div>
         `;
       })
       .join("");
 
-
   document
     .querySelector("#resultCard")
     .classList.remove("hidden");
-
 
   document
     .querySelector("#resultCard")
     .scrollIntoView({
       behavior: "smooth"
     });
-
 
   racing = false;
 }
