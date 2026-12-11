@@ -1,244 +1,319 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+
 :root {
-  --ink: #182329;
-  --muted: #657278;
-  --paper: #f5f1e8;
-  --coral: #ec654e;
-  --line: #d9d5cc;
+  --black: #111111;
+  --dark-black: #1c1c1c;
+  --yellow: #ffd000;
+  --gold: #d6a900;
+  --light-yellow: #fff3a3;
+  --cream: #fff9d9;
+  --gray: #77705a;
+  --line: #d8bd3d;
+  --white: #ffffff;
 }
+
+
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(circle at 85% 0, #f7d6bf 0, transparent 32%), var(--paper);
-  color: var(--ink);
+    radial-gradient(
+      circle at 85% 0,
+      var(--light-yellow) 0,
+      transparent 32%
+    ),
+    var(--cream);
+  color: var(--black);
   font-family: "Space Grotesk", sans-serif;
 }
+
 .page {
+  width: 100%;
   max-width: 950px;
   margin: auto;
   padding: 55px 24px 80px;
 }
+
+
+/* ===============================
+   Text
+================================ */
+
 .eyebrow {
   margin: 0 0 10px;
-  color: var(--coral);
+  color: var(--gold);
   font:
     500 12px "DM Mono",
     monospace;
   letter-spacing: 0.12em;
 }
+
 h1 {
   margin: 10px 0 24px;
   font-size: clamp(60px, 11vw, 110px);
   line-height: 0.85;
   letter-spacing: -0.08em;
+  color: var(--black);
 }
+
 h1 span {
-  color: var(--coral);
+  color: var(--gold);
 }
+
 h2 {
   margin: 0 0 20px;
+  color: var(--black);
   font-size: clamp(25px, 4vw, 40px);
   letter-spacing: -0.05em;
 }
+
 .subtitle,
 .hint,
 .muted {
-  color: var(--muted);
+  color: var(--gray);
 }
+
+
+/* ===============================
+   Cards
+================================ */
+
 .card {
   margin-top: 30px;
   padding: 28px;
-  border: 1px solid #d8d3c9;
+  border: 2px solid var(--black);
   border-radius: 24px;
-  background: #fffdf8e8;
-  box-shadow: 0 18px 50px #43351b12;
+  background: var(--white);
+  box-shadow: 8px 8px 0 var(--black);
 }
+
+.hidden {
+  display: none !important;
+}
+
+
+/* ===============================
+   Input area
+================================ */
+
 .add-row {
   display: flex;
   gap: 10px;
 }
+
 input {
   width: 100%;
   padding: 14px 15px;
-  border: 1px solid var(--line);
+  border: 2px solid var(--black);
   border-radius: 10px;
-  background: white;
+  background: var(--white);
+  color: var(--black);
   font: 16px inherit;
 }
+
+input:focus {
+  outline: 3px solid var(--yellow);
+}
+
+
+/* ===============================
+   Buttons
+================================ */
+
 button {
-  border: 0;
+  border: 2px solid var(--black);
   border-radius: 999px;
   padding: 13px 19px;
-  background: var(--ink);
-  color: white;
+  background: var(--black);
+  color: var(--yellow);
   font: 600 14px inherit;
   cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
 }
+
+button:hover {
+  background: var(--yellow);
+  color: var(--black);
+  transform: translateY(-2px);
+}
+
 button:disabled {
-  opacity: 0.35;
+  opacity: 0.4;
   cursor: not-allowed;
+  transform: none;
 }
+
 .light {
-  background: #ebe6dc;
-  color: var(--ink);
+  background: var(--yellow);
+  color: var(--black);
 }
+
+.light:hover {
+  background: var(--black);
+  color: var(--yellow);
+}
+
+
+
 .players {
   display: grid;
   gap: 10px;
   margin: 22px 0;
 }
+
 .player-row {
   display: grid;
   grid-template-columns: 1fr auto auto;
   gap: 10px;
   align-items: center;
   padding: 12px;
+  border: 2px solid var(--black);
   border-radius: 14px;
-  background: #f1ede5;
+  background: var(--light-yellow);
 }
-.player-row input[type="file"] {
-  padding: 8px;
-  font-size: 13px;
+
+.player-row strong {
+  color: var(--black);
 }
+
+.player-avatar {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+
 .remove {
   padding: 5px 9px;
+  border: 0;
   background: transparent;
-  color: var(--muted);
+  color: var(--black);
 }
+
+.remove:hover {
+  background: var(--black);
+  color: var(--yellow);
+}
+
+
+/* ===============================
+   Bottom action area
+================================ */
+
 .actions,
 .race-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  border-top: 1px solid var(--line);
+  border-top: 2px solid var(--black);
   padding-top: 18px;
 }
+
 .actions span {
-  color: var(--muted);
+  color: var(--gray);
   font:
     13px "DM Mono",
     monospace;
 }
+
+
+
 .tracks {
   display: grid;
-  gap: 12px;
-  margin-top: 25px;
+  gap: 20px;
+  margin-top: 30px;
 }
+
 .lane {
   display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 12px;
+  grid-template-columns: 140px 1fr;
   align-items: center;
+  gap: 15px;
 }
+
 .lane-name {
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: var(--black);
+  font-weight: 700;
+  word-break: break-word;
 }
+
 .track {
   position: relative;
-  height: 70px;
+  height: 75px;
   overflow: hidden;
-  border: 1px solid #d5d0c6;
+  border: 2px solid var(--black);
   border-radius: 14px;
-  background: repeating-linear-gradient(
-    90deg,
-    #f4eee2 0 34px,
-    #e8e1d5 34px 36px
-  );
+  background:
+    repeating-linear-gradient(
+      90deg,
+      var(--white) 0,
+      var(--white) 28px,
+      var(--black) 28px,
+      var(--black) 32px
+    );
 }
-.track:after {
+
+.track::after {
   content: "";
   position: absolute;
-  right: 18px;
   top: 0;
-  bottom: 0;
-  width: 5px;
-  background: repeating-linear-gradient(
-    180deg,
-    var(--coral) 0 9px,
-    white 9px 18px
-  );
+  right: 0;
+  width: 8px;
+  height: 100%;
+  background: var(--gold);
 }
+
 .car {
   position: absolute;
-  left: 8px;
-  top: 8px;
-  width: 78px;
-  height: 53px;
+  left: 0;
+  bottom: 4px;
+  z-index: 2;
+  width: 64px;
+  height: 64px;
   object-fit: contain;
-  transition: left 0.14s linear;
+  transition: left 0.12s linear;
 }
-.fallback-car {
-  position: absolute;
-  left: 8px;
-  top: 17px;
-  width: 62px;
-  height: 30px;
-  border-radius: 12px;
-  background: var(--car);
-}
-.fallback-car:after {
-  content: "••";
-  position: absolute;
-  left: 11px;
-  bottom: -13px;
-  color: #222;
-  font-size: 26px;
-  letter-spacing: 22px;
-}
+
+
 .result {
-  text-align: center;
+  border-color: var(--gold);
+  background: var(--yellow);
 }
+
 .result h2 {
-  color: var(--coral);
+  color: var(--black);
 }
+
 .ranking {
   display: grid;
-  gap: 8px;
-  max-width: 450px;
-  margin: 22px auto;
-  text-align: left;
+  gap: 10px;
+  margin: 20px 0;
 }
+
 .rank {
   display: flex;
   justify-content: space-between;
   padding: 12px 15px;
+  border: 2px solid var(--black);
   border-radius: 10px;
-  background: #f0ece4;
-  font:
-    14px "DM Mono",
-    monospace;
+  background: var(--white);
+  color: var(--black);
 }
-.hidden {
-  display: none !important;
-}
-@media (max-width: 620px) {
-  .add-row {
-    display: grid;
-  }
-  .player-row {
-    grid-template-columns: 1fr auto;
-  }
-  .player-row input[type="file"] {
-    grid-column: 1/-1;
-  }
-  .lane {
-    grid-template-columns: 78px 1fr;
-  }
-  .lane-name {
-    font-size: 13px;
-  }
-}
+
+
+
 .avatar-choices {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
   margin: 15px 0 25px;
 }
 
@@ -246,33 +321,63 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 55px;
-  height: 55px;
-  padding: 6px;
-  border: 2px solid transparent;
-  border-radius: 12px;
-  background: transparent;
+  width: 70px;
+  height: 70px;
+  padding: 8px;
+  border: 2px solid var(--black);
+  border-radius: 14px;
+  background: var(--white);
 }
 
 .avatar-button img {
-  width: 38px;
-  height: 38px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  background: transparent;
 }
 
 .avatar-button:hover {
-  border-color: #ec654e;
+  border-color: var(--gold);
+  background: var(--light-yellow);
 }
 
 .avatar-button.selected {
-  border-color: #182329;
-  background: #f7d6bf;
+  border: 4px solid var(--black);
+  background: var(--yellow);
 }
 
-.player-avatar {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
-  background: transparent;
+
+
+@media (max-width: 700px) {
+  .page {
+    padding: 35px 16px 60px;
+  }
+
+  .card {
+    padding: 20px;
+    box-shadow: 5px 5px 0 var(--black);
+  }
+
+  .add-row {
+    flex-direction: column;
+  }
+
+  .lane {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .avatar-choices {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .avatar-button {
+    width: 62px;
+    height: 62px;
+  }
+
+  .actions,
+  .race-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
