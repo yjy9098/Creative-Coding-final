@@ -338,7 +338,8 @@ async function startRace() {
       const visualResult = {
         loser: visualLoser,
         ranking: visualRanking,
-        scores: visualScores
+        scores: visualScores,
+        punishment: punishment
       };
 
 
@@ -351,7 +352,7 @@ async function startRace() {
 // Display the final result
 function showResult(result) {
   document.querySelector("#resultTitle").textContent =
-    `${result.loser} pays the bill.`;
+    `${result.loser} has to ${result.punishment}.`;
 
 
   document.querySelector("#ranking").innerHTML =
