@@ -1,14 +1,14 @@
-"""Race functions for the random car race."""
+# Race functions for the random car race.
 
 from RandomFunctions import random_score
 
 
 def start_race(players, finish_line=100):
-    """Run a race with random speed changes."""
+    # Run a race with random speed changes.
 
     cars = []
 
-    # Create one dictionary for every player
+    # Create one car dictionary for every player
     for player in players:
         cars.append({
             "name": player,
@@ -19,19 +19,20 @@ def start_race(players, finish_line=100):
 
     finished_order = []
 
-    # Continue until every car finishes
+    # Continue until every car reaches the finish line
     while len(finished_order) < len(cars):
 
         for car in cars:
 
-            if car["finished"] == False:
+            if not car["finished"]:
 
-                # Normal speed
+                # Generate a normal random speed
                 car["speed"] = random_score(1, 12)
 
-                # Sometimes the car suddenly becomes very fast
+                # Generate a random number for special speed changes
                 lucky_number = random_score(1, 100)
 
+                # Sometimes the car suddenly becomes very fast
                 if lucky_number <= 12:
                     car["speed"] = random_score(20, 35)
 
@@ -39,15 +40,15 @@ def start_race(players, finish_line=100):
                 elif lucky_number >= 88:
                     car["speed"] = random_score(1, 3)
 
-                # A leading car can suddenly slow down
+                # A leading car may suddenly slow down
                 if car["position"] >= 60:
                     slow_down_number = random_score(1, 100)
 
                     if slow_down_number <= 25:
                         car["speed"] = random_score(1, 2)
 
-                # Move the car
-                car["position"] = car["position"] + car["speed"]
+                # Move the car forward
+                car["position"] += car["speed"]
 
                 # Check whether the car reached the finish line
                 if car["position"] >= finish_line:
@@ -55,7 +56,7 @@ def start_race(players, finish_line=100):
                     car["finished"] = True
                     finished_order.append(car["name"])
 
-    # Give higher scores to earlier finishers
+    # Give higher scores to players who finish earlier
     scores = {}
 
     for index in range(len(finished_order)):
@@ -65,7 +66,22 @@ def start_race(players, finish_line=100):
     return scores, finished_order
 
 
+def get_ranking(scores):
+    # Return player names from highest score to lowest score.
+
+    return sorted(
+        scores,
+        key=scores.get,
+        reverse=True
+    )
+
+
 def get_loser(ranking):
-    """Return the last player in the ranking."""
+    # Return the player who finished last.
+
+    return ranking[-1]
+
+def get_loser(ranking):
+    """Return the player who finished last."""
 
     return ranking[-1]
